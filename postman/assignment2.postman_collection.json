@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Assignment 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "List",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/movies"
+      }
+    },
+    {
+      "name": "Filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/movies?genre=sci-fi"
+      }
+    },
+    {
+      "name": "Get one",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/movies/5e6f4e87-dce6-4e0b-8071-3dbd365b97b2"
+      }
+    },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/movies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Arrival\", \"genre\": \"Sci-Fi\", \"year\": 2016, \"rating\": 7.9}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('movieId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replace",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/movies/83ce6be2-1b2c-489b-b1cf-2fe9facb957c",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Arrival\", \"genre\": \"Sci-Fi\", \"year\": 2016, \"rating\": 7.9}"
+        }
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/movies/32fb143e-5d22-48de-9ffe-896417b41637",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rating\": 9}"
+        }
+      }
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:3000/api/movies/{{movieId}}"
+      }
+    },
+    {
+      "name": "Error: invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/movies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":"
+        }
+      }
+    },
+    {
+      "name": "Error: validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/movies",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Error: record not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/movies/999"
+      }
+    },
+    {
+      "name": "Error: method not allowed",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:3000/api/movies"
+      }
+    },
+    {
+      "name": "Error: unknown path",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/unknown"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "movieId",
+      "value": ""
+    }
+  ]
+}
